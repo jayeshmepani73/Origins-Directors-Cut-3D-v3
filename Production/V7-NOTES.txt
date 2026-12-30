@@ -1,0 +1,31 @@
+ORIGINS | DIRECTOR'S CUT   v7    12:33
+--------------------------------------
+Extract the full folder before playing. The latest film is in dist/.
+It includes the 29-second opening with the Jayesh Mepani film credit and 57 scenes.
+
+Windows with Python 3 installed: double-click Start-Windows.cmd.
+macOS / Linux: run python3 start.py in this folder.
+Keep the terminal open during playback. Stop with Ctrl+C.
+You can also serve dist/ with any static HTTP server. Opening index.html
+directly via file:// can block audio. For hosting, publish only dist/.
+The launcher uses a loopback address and requires no extra packages.
+
+Select Play film, then use the audio menu for High, English/Hindi and CC.
+All playback assets are local. External reading links need internet access.
+
+SOURCE
+Published v7 commit 28d9fc60dc7f3d30977fc43a9a4e2dd8a8514f45
+The standalone copy changes film/quality.js to read the 27 shared music
+cues locally. The original files are in Published-originals/. To reconstruct
+the published dist tree in a separate copy, restore index.html from that folder,
+remove the offline duplicate dist/film/maps.js and restore quality.js into
+dist/film/ and remove hq/score02.flac through hq/score28.flac from dist.
+score-source.html belongs to the companion site only.
+
+Production/ is reference material from the earlier Binaural edition.
+Its scripts target the original 29 scenes. Use the original Binaural ZIP
+for its matching dist and production folder layout. Do not run those
+packaging scripts against the Director's Cut. Model weights and instrument
+sample libraries are external rebuild dependencies. They are not needed to
+watch. Some temporary extended-scene production scripts were not archived.
+SHA256SUMS.txt lists the files in this standalone package.

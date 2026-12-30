@@ -1,0 +1,126 @@
+.cutTools{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;font-size:.88rem;margin-bottom:12px}
+.cutTools button{color:var(--gold)}
+#outro .row{margin-top:.5vh}
+.cutTools label{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-inline-size:0}
+/* Native controls remain usable in browsers without customizable select. */
+select:not([multiple]):not([size]){
+  color-scheme:dark;
+  box-sizing:border-box;
+  background:#111821;
+  color:var(--paper);
+  font:inherit;
+  line-height:1.4;
+  min-block-size:44px;
+  max-inline-size:100%;
+  padding:.55rem .8rem;
+  border:1px solid #ffffff36;
+  border-radius:7px;
+  cursor:pointer;
+  pointer-events:auto;
+  transition:border-color .16s ease,background-color .16s ease;
+}
+select:not([multiple]):not([size]):hover{border-color:#ffdcad80;background:#18212b}
+select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+select:disabled{opacity:.5;cursor:default}
+select option{background:#111821;color:var(--paper)}
+#fidelity{inline-size:9.5rem;flex:none}
+#fontScale{inline-size:8rem;flex:none}
+
+/* Enhance only where the field AND its native picker can be styled. */
+@supports (appearance:base-select) and selector(select::picker(select)){
+  select:not([multiple]):not([size]),
+  select:not([multiple]):not([size])::picker(select){appearance:base-select}
+  select:not([multiple]):not([size]){
+    align-items:center;
+    gap:1rem;
+  }
+  select:not([multiple]):not([size]):open{
+    border-color:#ffdcad9c;
+    background:#19212a;
+  }
+  select::picker-icon{
+    content:"";
+    inline-size:.43rem;
+    block-size:.43rem;
+    flex:none;
+    margin-inline-start:auto;
+    margin-inline-end:.16rem;
+    border-inline-end:1.5px solid var(--gold);
+    border-block-end:1.5px solid var(--gold);
+    transform:translateY(-.12rem) rotate(45deg);
+    transition:transform .18s cubic-bezier(.2,.75,.25,1);
+  }
+  select:open::picker-icon{transform:translateY(.12rem) rotate(225deg)}
+  select::picker(select){
+    box-sizing:border-box;
+    color-scheme:dark;
+    background:#101820;
+    color:var(--paper);
+    border:1px solid #ffdcad4a;
+    border-radius:9px;
+    padding:5px;
+    margin-block:6px;
+    min-inline-size:anchor-size(width);
+    max-inline-size:calc(100vw - 24px);
+    max-block-size:min(22rem,calc(100dvh - 24px));
+    overflow:auto;
+    overscroll-behavior:contain;
+    box-shadow:0 16px 42px #0009,0 2px 8px #0005;
+  }
+  select option{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    min-block-size:44px;
+    box-sizing:border-box;
+    padding:.55rem .72rem;
+    border-radius:5px;
+    background:transparent;
+    color:var(--paper);
+    transition:background-color .14s ease,color .14s ease;
+    cursor:pointer;
+    white-space:normal;
+  }
+  select option:checked{
+    color:var(--gold);
+    background:#ffdcad12;
+  }
+  select option:focus-visible{
+    outline:1px solid var(--gold);
+    outline-offset:-2px;
+    background:#27313b;
+  }
+  @media (hover:hover){
+    select option:hover{background:#27313b;color:var(--gold)}
+  }
+  select option::checkmark{order:1;margin-inline-start:auto;color:var(--gold)}
+  select option:disabled{opacity:.45;cursor:default}
+  @media (prefers-reduced-motion:no-preference){
+    select::picker(select):popover-open{animation:picker-appear .16s cubic-bezier(.2,.75,.25,1) both}
+    @keyframes picker-appear{
+      from{opacity:0;translate:0 -3px}
+      to{opacity:1;translate:0 0}
+    }
+  }
+  @media (forced-colors:active){
+    select:not([multiple]):not([size]),select::picker(select){background:Canvas;color:CanvasText;border-color:ButtonText;box-shadow:none}
+    select::picker-icon{border-color:ButtonText}
+    select option:checked,select option:focus-visible{background:Highlight;color:HighlightText}
+    select option::checkmark{color:inherit}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  select,select option{transition:none!important}
+  @supports selector(select::picker-icon){select::picker-icon{transition:none}}
+}
+@media (max-width:540px){
+  .cutTools:has(select){display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .cutTools label{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:12px}
+  .cutTools #fidelity,.cutTools #fontScale{inline-size:100%;min-inline-size:0}
+}
+#spoken #spokenLine{font-size:calc(1em * var(--subScale,1))}
+#spoken #spokenLine:lang(hi){font-size:calc(1.08em * var(--subScale,1))}
+#northStar{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#skipOpening{position:absolute;right:var(--edge);bottom:max(102px,14vh);z-index:3;color:#f8e6c8;font-size:.87rem;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000;background:radial-gradient(ellipse closest-side,#0306098c,transparent 150%);transition:opacity .4s}
+.quiet #skipOpening:not(:focus-visible){opacity:0;pointer-events:none}
+@media(max-height:530px){#skipOpening{bottom:65px}}

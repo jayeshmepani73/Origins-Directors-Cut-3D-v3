@@ -1,0 +1,13 @@
+{
+ "subject":"radiodont","title":"A crowded sea","kicker":"CAMBRIAN  /  c. 510 MILLION YEARS AGO",
+ "world":"submerged","source":"","seed":510,
+ "palette":{"cuticle":"#b85b32","fin":"#35655d","rim":"#e59a47","eye":"#081f25","sand":"#747058","sponge":"#ce672d","stone":"#39504a","frond":"#6c9882"},
+ "chapters":[
+ {"name":"A crowded sea","copy":"Beneath a shallow sea, the hunt has begun.","scroll":1.5,"linger":0.17,"eye":[3.1,0.86,4.3],"look":[-0.7,-0.13,0],"fov":39},
+ {"name":"A thousand lenses","copy":"Each compound eye gathered light through thousands of tiny lenses.","scroll":1.25,"linger":0.21,"eye":[2.02,0.42,1.23],"look":[0.82,0.23,0.26],"fov":33},
+ {"name":"The reach","copy":"Paired, flexible appendages curled beneath the head to seize prey.","scroll":1.25,"linger":0.12,"eye":[2.4,-0.58,1.49],"look":[1,-0.18,0.12],"fov":35},
+ {"name":"A wave of fins","copy":"Along each flank, swimming flaps moved in a travelling wave.","scroll":1.65,"linger":0.18,"eye":[-0.9,1.42,2.23],"look":[-0.5,-0.11,0],"fov":43},
+ {"name":"The sponge garden","copy":"Below the swimmer, colonies filtered food from the current.","scroll":1.5,"linger":0.23,"eye":[-3.72,-0.68,1.74],"look":[-1.75,-0.6,-0.46],"fov":53},
+ {"name":"An ancient ocean","copy":"ORIGINS    /    A film by Jayesh Mepani","scroll":1.15,"linger":0.25,"eye":[-1.1,1.58,5.97],"look":[-0.85,-0.14,0],"fov":40}
+ ]
+}

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Origins · Shared lossless score</title>
+<script>
+'use strict';
+// Only expose the identical public score files. The requesting film decodes
+// these bytes in its own audio context, retaining the precise playback clock.
+const owner='https://origins-uncut.scalyblade128.chatgpt.site';
+const tasks=new Map();
+addEventListener('message', async event=>{
+ if(event.source!==parent || (event.origin!==owner && event.origin!=='http://127.0.0.1:4173'))return;
+ const {key,id,cancel}=event.data||{};
+ if(!Number.isSafeInteger(id)||typeof key!=='string'||!/^score(?:0[0-9]|1[0-9]|2[0-8])$/.test(key))return;
+ if(cancel){tasks.get(id)?.abort();return}
+ if(tasks.size>=4||tasks.has(id))return;
+ const ctl=new AbortController();tasks.set(id,ctl);
+ try{
+   const r=await fetch('./hq/'+key+'.flac?v=stereo48',{signal:ctl.signal,credentials:'omit'});
+   if(!r.ok)throw Error();
+   const bytes=await r.arrayBuffer();
+   parent.postMessage({id,key,bytes},event.origin,[bytes]);
+ }catch{if(!ctl.signal.aborted)parent.postMessage({id,key,error:true},event.origin)}
+ finally{tasks.delete(id)}
+});
+</script>

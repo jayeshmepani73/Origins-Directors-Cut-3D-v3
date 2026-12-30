@@ -1,0 +1,6 @@
+Three.js r160, MIT. See three_LICENSE.txt.
+Lenis 1.3.11, MIT. See lenis_LICENSE.txt.
+GSAP and ScrollTrigger 3.13.0, copyright GreenSock. https://gsap.com/standard-license/
+Draco, Google. https://github.com/google/draco
+Basis Universal, Binomial. https://github.com/BinomialLLC/basis_universal
+Draco and Basis decoder code distributed with Three.js, Apache 2.0. See Apache-2.0.txt.

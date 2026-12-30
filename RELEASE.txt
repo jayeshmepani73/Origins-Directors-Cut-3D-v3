@@ -1,0 +1,11 @@
+ORIGINS | Director’s Cut 3D | Published version 3
+Source commit e778e5beea4d86f35ce38e7167ab4540eb68d059
+
+Extract everything and run python3 start.py here. See README.txt for controls.
+The silent study is available at /reef.html on the local server.
+
+The published dist files are preserved. For standalone playback the local
+dist/film/quality.js loads all tracks directly, including 63 additional
+FLAC files from the full project archive. The matching published loader
+is in hosting/film/quality.js and uses the companion audio site.
+Authoring files outside dist come from the earlier full 3D project.
